@@ -11,6 +11,10 @@ export interface DashboardSummary {
   monthRevenue: number;
   newMembersMonth: number;
   openCashSession: boolean;
+  /** Clientes con check-in de hoy y sin check-out (aforo en vivo). */
+  insideNow?: number;
+  capacity?: number;
+  recentCheckins?: { name: string; at: string; inside: boolean }[];
 }
 
 export interface ChartPoint { label: string; value: number; }

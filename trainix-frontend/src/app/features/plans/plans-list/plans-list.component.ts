@@ -44,7 +44,7 @@ interface Plan {
 
     <div class="plans-grid">
       @for (plan of plans(); track plan.id) {
-        <mat-card class="plan-card" [style.borderTop]="'4px solid ' + (plan.color || '#FFC800')">
+        <mat-card class="plan-card" [style.borderTop]="'4px solid ' + (plan.color || '#C6F432')">
           <mat-card-header>
             <mat-card-title>{{ plan.name }}</mat-card-title>
             <mat-card-subtitle>{{ durationLabel(plan.duration) }}</mat-card-subtitle>
@@ -77,11 +77,11 @@ interface Plan {
     </div>
   `,
   styles: [`
-    .plan-card mat-card-title { font-family: var(--tx-display); font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; }
+    .plan-card mat-card-title { font-family: var(--tx-display); font-size: 1.3rem; font-weight: 700; letter-spacing: 0.005em; }
     .plan-card mat-card-subtitle { margin-top: 4px; font-size: .85rem; }
     .plans-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
     .plan-card { cursor: default; }
-    .price { font-family: var(--tx-display); font-size: 2rem; font-weight: 700; letter-spacing: -0.04em; color: var(--tx-text); margin: 12px 0; }
+    .price { font-family: var(--tx-display); font-size: 2rem; font-weight: 700; letter-spacing: 0.005em; color: var(--tx-text); margin: 12px 0; }
     .desc { color: var(--tx-text-2); font-size: 0.9rem; }
     .features { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   `],

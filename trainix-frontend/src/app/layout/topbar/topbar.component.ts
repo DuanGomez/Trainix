@@ -64,7 +64,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
       height: 68px;
       gap: 8px;
       padding: 0 clamp(8px, 2vw, 28px);
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(11, 12, 14, 0.78);
       backdrop-filter: blur(16px) saturate(160%);
       -webkit-backdrop-filter: blur(16px) saturate(160%);
       border-bottom: 1px solid var(--tx-line);
@@ -79,7 +79,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
       font-weight: 600;
       color: var(--tx-text-2);
     }
-    .today__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--tx-green); }
+    .today__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--tx-volt); box-shadow: 0 0 0 4px var(--tx-yellow-soft); }
     .quick { height: 40px; margin-right: 6px; }
     .user-btn {
       display: flex;
@@ -98,8 +98,8 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: var(--tx-ink);
-      color: #fff;
+      background: var(--tx-volt);
+      color: var(--tx-volt-ink);
       font-weight: 600;
       font-size: 13px;
     }

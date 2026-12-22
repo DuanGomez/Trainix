@@ -55,9 +55,11 @@ import { ROLE_LABELS, label } from '../../shared/labels';
       gap: 10px;
       padding: 0 8px;
       font-family: var(--tx-display);
-      font-weight: 700;
-      font-size: 20px;
-      letter-spacing: -0.03em;
+      font-weight: 800;
+      font-style: italic;
+      font-size: 26px;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
       color: #fff;
       text-decoration: none;
     }
@@ -67,9 +69,10 @@ import { ROLE_LABELS, label } from '../../shared/labels';
       width: 32px;
       height: 32px;
       border-radius: 9px;
-      background: var(--tx-yellow);
-      color: var(--tx-ink);
-      font-size: 16px;
+      background: var(--tx-volt);
+      color: var(--tx-volt-ink);
+      font-size: 19px;
+      transform: skewX(-8deg);
       font-weight: 800;
     }
     .me {
@@ -79,7 +82,8 @@ import { ROLE_LABELS, label } from '../../shared/labels';
       margin: 26px 0 6px;
       padding: 12px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--tx-surface);
+      border: 1px solid var(--tx-line);
     }
     .me__avatar {
       display: grid;
@@ -88,8 +92,8 @@ import { ROLE_LABELS, label } from '../../shared/labels';
       height: 38px;
       flex-shrink: 0;
       border-radius: 50%;
-      background: #2a2a2f;
-      color: #fff;
+      background: var(--tx-surface-3);
+      color: var(--tx-volt);
       font-weight: 600;
       font-size: 14px;
     }
@@ -98,26 +102,33 @@ import { ROLE_LABELS, label } from '../../shared/labels';
     .me__info span { font-size: 0.78rem; color: #8b8b91; }
     .section {
       margin: 22px 10px 8px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
-      color: #6f6f76;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #565a60;
     }
     .nav { display: flex; flex-direction: column; gap: 2px; flex: 1; }
     .nav__item {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 12px;
       padding: 10px 12px;
       border-radius: 12px;
-      color: #a2a2a8;
+      color: #9a9da2;
       font-size: 0.9rem;
       font-weight: 500;
       text-decoration: none;
       transition: color .2s ease, background-color .2s ease;
     }
     .nav__item mat-icon { font-size: 20px; width: 20px; height: 20px; }
-    .nav__item:hover { color: #fff; background: #222226; }
-    .nav__item.is-active { color: var(--tx-ink); background: var(--tx-yellow); font-weight: 600; }
+    .nav__item:hover { color: #fff; background: var(--tx-surface); }
+    .nav__item.is-active { color: var(--tx-volt); background: var(--tx-yellow-soft); font-weight: 600; }
+    .nav__item.is-active::before {
+      content: ''; position: absolute; left: -16px; top: 9px; bottom: 9px; width: 3px;
+      border-radius: 0 3px 3px 0; background: var(--tx-volt); box-shadow: 0 0 14px var(--tx-volt);
+    }
     .signature { padding: 16px 0 0; }
   `],
 })

@@ -90,10 +90,12 @@ import { DEMO_CREDENTIALS } from '../../../core/demo/demo-data';
     .title {
       margin: 0;
       font-family: var(--tx-display);
-      font-weight: 700;
-      font-size: 2.1rem;
-      line-height: 1.1;
-      letter-spacing: -0.035em;
+      font-weight: 800;
+      font-style: italic;
+      font-size: 3rem;
+      line-height: 0.95;
+      text-transform: uppercase;
+      letter-spacing: 0.005em;
       color: var(--tx-text);
     }
     .sub { margin: 10px 0 0; color: var(--tx-text-2); font-size: 1rem; }
@@ -128,7 +130,7 @@ import { DEMO_CREDENTIALS } from '../../../core/demo/demo-data';
       transition: border-color .25s ease, transform .3s var(--dc-ease), box-shadow .3s ease;
     }
     .role mat-icon { color: var(--tx-text-2); }
-    .role:hover:not(:disabled) { border-color: var(--tx-ink); transform: translateY(-2px); box-shadow: var(--tx-shadow); }
+    .role:hover:not(:disabled) { border-color: var(--tx-volt); transform: translateY(-2px); box-shadow: var(--tx-shadow); }
     .demo__note { margin: 12px 0 0; text-align: center; font-size: 0.78rem; color: var(--tx-text-3); }
   `],
 })

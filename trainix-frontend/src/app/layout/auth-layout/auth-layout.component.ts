@@ -20,7 +20,7 @@ import { DcodeaBadgeComponent } from '../../shared/components/dcodea-badge.compo
         <img src="photos/login.webp" alt="" />
         <div class="photo__copy">
           <span class="chip">Gestión de gimnasios</span>
-          <h1>Todo tu gimnasio,<br />en un solo lugar.</h1>
+          <h1>Todo tu gym.<br /><em>Un solo lugar.</em></h1>
           <p>Clientes, membresías, pagos, caja y asistencia, siempre al día.</p>
         </div>
       </section>
@@ -51,9 +51,10 @@ import { DcodeaBadgeComponent } from '../../shared/components/dcodea-badge.compo
       gap: 10px;
       margin-bottom: 40px;
       font-family: var(--tx-display);
-      font-weight: 700;
-      font-size: 22px;
-      letter-spacing: -0.03em;
+      font-weight: 800;
+      font-style: italic;
+      font-size: 28px;
+      text-transform: uppercase;
       color: var(--tx-text);
     }
     .logo__mark {
@@ -62,9 +63,10 @@ import { DcodeaBadgeComponent } from '../../shared/components/dcodea-badge.compo
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: var(--tx-ink);
-      color: var(--tx-yellow);
-      font-size: 17px;
+      background: var(--tx-volt);
+      color: var(--tx-volt-ink);
+      font-size: 20px;
+      transform: skewX(-8deg);
       font-weight: 800;
     }
 
@@ -83,12 +85,13 @@ import { DcodeaBadgeComponent } from '../../shared/components/dcodea-badge.compo
       height: 100%;
       object-fit: cover;
       animation: zoom 18s ease-out both;
+      filter: grayscale(0.35) contrast(1.1);
     }
     .auth__photo::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(19, 19, 22, 0) 40%, rgba(19, 19, 22, 0.72) 100%);
+      background: linear-gradient(180deg, rgba(11, 12, 14, 0.1) 20%, rgba(11, 12, 14, 0.92) 100%), linear-gradient(90deg, rgba(11, 12, 14, 0.5), transparent 40%);
     }
     .photo__copy {
       position: absolute;
@@ -102,21 +105,25 @@ import { DcodeaBadgeComponent } from '../../shared/components/dcodea-badge.compo
       display: inline-block;
       padding: 6px 14px;
       border-radius: 980px;
-      background: rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      font-size: 13px;
-      font-weight: 600;
+      background: var(--tx-volt);
+      color: var(--tx-volt-ink);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
     .photo__copy h1 {
       margin: 18px 0 0;
       color: #fff;
       font-family: var(--tx-display);
-      font-size: clamp(34px, 3.6vw, 52px);
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.035em;
+      font-size: clamp(48px, 5.4vw, 88px);
+      font-weight: 800;
+      font-style: italic;
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
     }
+    .photo__copy h1 em { color: var(--tx-volt); font-style: italic; }
     .photo__copy p { margin: 14px 0 0; max-width: 440px; font-size: 17px; line-height: 1.5; color: rgba(255, 255, 255, 0.82); }
 
     @keyframes zoom { from { transform: scale(1.08); } to { transform: scale(1); } }

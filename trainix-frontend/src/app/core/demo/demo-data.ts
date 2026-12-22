@@ -15,6 +15,8 @@ export type Row = Record<string, any> & { id: string };
 
 export interface DemoDb {
   version: number;
+  /** Día en que se generaron los datos; si cambia, se regeneran para que el demo siga "vivo". */
+  generatedOn?: string;
   gym: Row;
   settings: Row;
   roles: Row[];
@@ -28,7 +30,7 @@ export interface DemoDb {
   routines: Row[];
 }
 
-export const DEMO_DB_VERSION = 2;
+export const DEMO_DB_VERSION = 3;
 
 export function uuid(): string {
   return crypto.randomUUID();
@@ -110,10 +112,10 @@ export function createDemoDb(): DemoDb {
   const admin = users[0];
 
   const planDefs: [string, string, string, number, number, string, number, boolean, boolean][] = [
-    ['Día', 'Acceso por un día a toda la sede.', 'daily', 1, 15000, '#F57C00', 0, false, false],
-    ['Mensual', 'Acceso ilimitado durante 30 días.', 'monthly', 30, 95000, '#3D5AFE', 1, false, true],
-    ['Trimestral', 'Tres meses con valoración física incluida.', 'quarterly', 90, 255000, '#7B1FA2', 2, false, true],
-    ['Anual', 'El mejor precio: 12 meses + acompañante los fines de semana.', 'annual', 365, 890000, '#2E7D32', 4, true, true],
+    ['Día', 'Acceso por un día a toda la sede.', 'daily', 1, 15000, '#FF9F2E', 0, false, false],
+    ['Mensual', 'Acceso ilimitado durante 30 días.', 'monthly', 30, 95000, '#5B9BFF', 1, false, true],
+    ['Trimestral', 'Tres meses con valoración física incluida.', 'quarterly', 90, 255000, '#B57BFF', 2, false, true],
+    ['Anual', 'El mejor precio: 12 meses + acompañante los fines de semana.', 'annual', 365, 890000, '#C6F432', 4, true, true],
   ];
   const plans = planDefs.map(([name, description, duration, durationDays, price, color, maxFreezes, allowsGuest, includesClasses]) => ({
     id: uuid(), gymId: gym.id, name, description, duration, durationDays, price, color,
@@ -253,7 +255,7 @@ export function createDemoDb(): DemoDb {
   });
 
   return {
-    version: DEMO_DB_VERSION, gym, settings, roles, users, plans,
+    version: DEMO_DB_VERSION, generatedOn: today, gym, settings, roles, users, plans,
     members, memberships, payments, attendance, cashSessions: [cashSession], routines,
   };
 }

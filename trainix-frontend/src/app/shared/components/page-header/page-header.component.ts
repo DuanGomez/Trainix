@@ -32,10 +32,11 @@ import { MatIconModule } from '@angular/material/icon';
     .page-title {
       margin: 0;
       font-family: var(--tx-display);
-      font-size: clamp(1.7rem, 3vw, 2.1rem);
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 1.1;
+      font-size: clamp(2.4rem, 4.4vw, 3.4rem);
+      font-weight: 800;
+      font-style: italic;
+      text-transform: uppercase;
+      line-height: 0.95;
       color: var(--tx-text);
     }
     .page-subtitle { margin: 6px 0 0; color: var(--tx-text-3); font-size: 0.95rem; }

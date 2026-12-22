@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { Between, Repository } from 'typeorm';
 import { format, startOfMonth, endOfMonth, subMonths, startOfDay, endOfDay, addDays } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { Member } from '../../members/entities/member.entity';
@@ -11,6 +11,7 @@ import { CashSession, CashSessionStatus } from '../../cash-register/entities/cas
 import { MembershipStatus } from '../../../common/enums/membership-status.enum';
 import { PaymentStatus } from '../../../common/enums/payment-status.enum';
 import { AttendanceType } from '../../../common/enums/attendance-type.enum';
+import { GymSettings } from '../../settings/entities/gym-settings.entity';
 
 export interface ChartPoint { label: string; value: number; }
 
@@ -22,6 +23,7 @@ export class DashboardService {
     @InjectRepository(Attendance) private attendanceRepo: Repository<Attendance>,
     @InjectRepository(Payment) private paymentsRepo: Repository<Payment>,
     @InjectRepository(CashSession) private cashSessionsRepo: Repository<CashSession>,
+    @InjectRepository(GymSettings) private settingsRepo: Repository<GymSettings>,
   ) {}
 
   async getSummary(gymId: string) {
@@ -69,6 +71,30 @@ export class DashboardService {
       monthRevenue,
       newMembersMonth,
       openCashSession,
+      ...(await this.getLiveFloor(gymId, now)),
+    };
+  }
+
+  /** Quién está entrenando ahora (check-in de hoy sin check-out posterior) y las últimas entradas. */
+  private async getLiveFloor(gymId: string, now: Date) {
+    const [today, settings] = await Promise.all([
+      this.attendanceRepo.find({
+        where: { gymId, recordedAt: Between(startOfDay(now), now) },
+        order: { recordedAt: 'DESC' },
+      }),
+      this.settingsRepo.findOne({ where: { gymId } }),
+    ]);
+    const checkins = today.filter((a) => a.type === AttendanceType.CHECKIN);
+    const isInside = (c: Attendance) => !today.some((o) =>
+      o.type === AttendanceType.CHECKOUT && o.memberId === c.memberId && o.recordedAt > c.recordedAt);
+    return {
+      insideNow: checkins.filter(isInside).length,
+      capacity: settings?.maxCapacity ?? 80,
+      recentCheckins: checkins.slice(0, 6).map((c) => ({
+        name: c.member ? `${c.member.firstName} ${c.member.lastName}` : 'Cliente',
+        at: c.recordedAt,
+        inside: isInside(c),
+      })),
     };
   }
 

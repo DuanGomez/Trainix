@@ -27,16 +27,22 @@ import { MatIconModule } from '@angular/material/icon';
       border-radius: 20px;
       background: var(--tx-surface);
       border: 1px solid var(--tx-line);
-      transition: transform .4s var(--dc-ease), box-shadow .4s ease;
+      position: relative;
+      overflow: hidden;
+      transition: transform .4s var(--dc-ease), border-color .4s ease;
     }
-    .metric:hover { transform: translateY(-2px); box-shadow: var(--tx-shadow); }
+    .metric::before {
+      content: ''; position: absolute; left: 22px; top: 0; width: 36px; height: 3px;
+      border-radius: 0 0 3px 3px; background: var(--c);
+    }
+    .metric:hover { transform: translateY(-2px); border-color: var(--tx-line-strong); }
     .metric--green { --c: var(--tx-green); --soft: var(--tx-green-soft); }
     .metric--orange { --c: var(--tx-orange); --soft: var(--tx-orange-soft); }
     .metric--red { --c: var(--tx-red); --soft: var(--tx-red-soft); }
     .metric--blue { --c: var(--tx-blue); --soft: var(--tx-blue-soft); }
-    .metric--yellow { --c: var(--tx-yellow-ink); --soft: var(--tx-yellow-soft); }
+    .metric--yellow { --c: var(--tx-volt); --soft: var(--tx-yellow-soft); }
     .metric__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .metric__label { margin: 6px 0 0; font-size: 0.85rem; font-weight: 500; color: var(--tx-text-2); }
+    .metric__label { margin: 8px 0 0; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tx-text-2); }
     .metric__icon {
       display: grid; place-items: center;
       width: 40px; height: 40px; flex-shrink: 0;
@@ -48,13 +54,13 @@ import { MatIconModule } from '@angular/material/icon';
     .metric__value {
       margin: 14px 0 0;
       font-family: var(--tx-display);
-      font-size: 2rem;
+      font-size: clamp(1.9rem, 2.2vw, 2.6rem);
       font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1.05;
+      line-height: 1;
       color: var(--tx-text);
       white-space: nowrap;
     }
+    @media (max-width: 480px) { .metric { padding: 18px 16px; } .metric__value { font-size: 1.55rem; } .metric__icon { width: 34px; height: 34px; } }
     .metric__sub { margin: 6px 0 0; font-size: 0.8rem; color: var(--tx-text-3); }
   `],
 })

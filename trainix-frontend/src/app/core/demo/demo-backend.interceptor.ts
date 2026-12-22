@@ -26,7 +26,11 @@ function db(): DemoDb {
   if (cache) return cache;
   try {
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
-    if (stored?.version === DEMO_DB_VERSION) return (cache = stored as DemoDb);
+    // Los datos se generan relativos a la fecha: si son de otro día, se regeneran
+    // para que el dashboard no amanezca en cero.
+    if (stored?.version === DEMO_DB_VERSION && stored?.generatedOn === dateOnly(new Date())) {
+      return (cache = stored as DemoDb);
+    }
   } catch { /* datos corruptos: se regeneran */ }
   cache = createDemoDb();
   save();
@@ -227,8 +231,27 @@ route('GET', 'dashboard/summary', () => {
     monthRevenue: sumPayments(monthStart, endOfDay(now)),
     newMembersMonth: members.filter((m) => m['joinedAt'] >= dateOnly(monthStart)).length,
     openCashSession: cashSessions.some((s) => s['status'] === 'open'),
+    ...liveFloor(now),
   };
 });
+
+/** Quién está entrenando ahora mismo (check-in de hoy sin check-out posterior) y últimas entradas. */
+function liveFloor(now: Date) {
+  const { attendance, members } = db();
+  const from = startOfDay(now);
+  const today = attendance.filter((a) => new Date(a['recordedAt']) >= from && new Date(a['recordedAt']) <= now);
+  const checkins = today.filter((a) => a['type'] === 'checkin');
+  const inside = checkins.filter((c) => !today.some((o) =>
+    o['type'] === 'checkout' && o['memberId'] === c['memberId'] && o['recordedAt'] > c['recordedAt']));
+  const recentCheckins = [...checkins]
+    .sort((a, b) => b['recordedAt'].localeCompare(a['recordedAt']))
+    .slice(0, 6)
+    .map((c) => {
+      const m = members.find((x) => x.id === c['memberId']);
+      return { name: m ? fullName(m) : 'Cliente', at: c['recordedAt'], inside: inside.includes(c) };
+    });
+  return { insideNow: inside.length, capacity: Number(db().settings['maxCapacity']) || 80, recentCheckins };
+}
 route('GET', 'dashboard/revenue-chart', () => Array.from({ length: 6 }, (_, i) => {
   const now = new Date();
   const month = new Date(now.getFullYear(), now.getMonth() - 5 + i, 1);

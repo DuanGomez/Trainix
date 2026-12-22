@@ -31,7 +31,7 @@ import { TopbarComponent } from '../topbar/topbar.component';
   `,
   styles: [`
     .layout-container { height: 100vh; }
-    .sidenav { width: 260px; border-right: none; background: var(--tx-ink); }
+    .sidenav { width: 260px; border-right: 1px solid var(--tx-line); background: var(--tx-ink); }
     .main-content { display: flex; flex-direction: column; height: 100%; }
     .page-wrapper {
       flex: 1;

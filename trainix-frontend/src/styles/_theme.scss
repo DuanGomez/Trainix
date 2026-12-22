@@ -1,6 +1,6 @@
 @use '@angular/material' as mat;
 
-// Botones y controles principales en tinta (negro cálido); el amarillo de Trainix es el acento.
+// Tema oscuro: botones y controles principales en voltio sobre carbón.
 $trainix-ink: (
   50: #f4f4f5, 100: #e4e4e7, 200: #c8c8cd, 300: #a1a1a8, 400: #6f6f76,
   500: #131316, 600: #111114, 700: #0e0e10, 800: #0b0b0d, 900: #060607,
@@ -13,21 +13,21 @@ $trainix-ink: (
 );
 
 $trainix-yellow: (
-  50: #fff9e0, 100: #fff0b3, 200: #ffe680, 300: #ffdb4d, 400: #ffd326,
-  500: #ffc800, 600: #f5b800, 700: #e6a400, 800: #d69200, 900: #b87100,
-  A100: #fff4c4, A200: #ffe45c, A400: #ffd400, A700: #ffc400,
+  50: #f7fde3, 100: #ecfbb8, 200: #e1f98a, 300: #d6f75c, 400: #cef53f,
+  500: #c6f432, 600: #b2dc23, 700: #98bd18, 800: #7f9e10, 900: #566d05,
+  A100: #f0ffc2, A200: #e3ff80, A400: #d2ff3d, A700: #c6f432,
   contrast: (
-    50: #131316, 100: #131316, 200: #131316, 300: #131316, 400: #131316,
-    500: #131316, 600: #131316, 700: #131316, 800: #131316, 900: #131316,
-    A100: #131316, A200: #131316, A400: #131316, A700: #131316,
+    50: #0b0c0e, 100: #0b0c0e, 200: #0b0c0e, 300: #0b0c0e, 400: #0b0c0e,
+    500: #0b0c0e, 600: #0b0c0e, 700: #0b0c0e, 800: #0b0c0e, 900: #ffffff,
+    A100: #0b0c0e, A200: #0b0c0e, A400: #0b0c0e, A700: #0b0c0e,
   ),
 );
 
-$trainix-primary: mat.m2-define-palette($trainix-ink, 500, 300, 700);
+$trainix-primary: mat.m2-define-palette($trainix-yellow, 500, 300, 700);
 $trainix-accent:  mat.m2-define-palette($trainix-yellow, 500);
 $trainix-warn:    mat.m2-define-palette(mat.$m2-red-palette, 600);
 
-$trainix-theme: mat.m2-define-light-theme((
+$trainix-theme: mat.m2-define-dark-theme((
   color: (
     primary: $trainix-primary,
     accent:  $trainix-accent,

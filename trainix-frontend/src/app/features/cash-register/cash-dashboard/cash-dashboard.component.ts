@@ -123,7 +123,7 @@ interface CashSession {
     .amounts { display: flex; gap: 24px; margin-bottom: 16px; }
     .amount-item { display: flex; flex-direction: column; }
     .label { font-size: 0.82rem; color: var(--tx-text-3); }
-    .value { font-family: var(--tx-display); font-size: 1.9rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1.15; }
+    .value { font-family: var(--tx-display); font-size: 1.9rem; font-weight: 700; letter-spacing: 0.005em; line-height: 1.15; }
     .green { color: var(--tx-green); }
     .red { color: var(--tx-red); }
     .muted { color: var(--tx-text-3); }

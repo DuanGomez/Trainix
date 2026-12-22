@@ -105,7 +105,7 @@ interface CheckinResult {
     .checkin-card { padding: 12px; border-radius: 24px; }
     .checkin-card mat-card-title {
       display: flex; align-items: center; gap: 10px;
-      font-family: var(--tx-display); font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em;
+      font-family: var(--tx-display); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.005em;
     }
     .checkin-card mat-card-title mat-icon { color: var(--tx-text-2); }
     .hint { color: var(--tx-text-2); font-size: 0.92rem; margin: 6px 0 18px; }
@@ -125,7 +125,7 @@ interface CheckinResult {
     }
     .success-icon { color: var(--tx-green); font-size: 32px; width: 32px; height: 32px; }
     .member-info { display: flex; flex-direction: column; }
-    .member-info strong { font-family: var(--tx-display); font-size: 1.6rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+    .member-info strong { font-family: var(--tx-display); font-size: 1.6rem; font-weight: 700; letter-spacing: 0.005em; line-height: 1.1; }
     .code { color: var(--tx-text-2); font-size: 0.85rem; margin-top: 2px; }
     .membership-info { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.9rem; color: var(--tx-text-2); }
     .recorded-at { color: var(--tx-green); font-weight: 600; margin: 0; font-size: 0.9rem; }
@@ -139,7 +139,7 @@ interface CheckinResult {
     .time-display { text-align: center; }
     .current-time {
       margin: 0; font-family: var(--tx-display); font-size: 3.6rem; font-weight: 700;
-      letter-spacing: -0.05em; line-height: 1; color: var(--tx-text);
+      letter-spacing: 0.005em; line-height: 1; color: var(--tx-text);
     }
     .current-date { color: var(--tx-text-3); margin: 8px 0 0; text-transform: capitalize; }
     @keyframes pop { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
